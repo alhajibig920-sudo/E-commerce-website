@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIG ALHAJI ONLINE STORE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="store-wrapper">
+    <!-- header -->
+    <header class="store-header">
+      <div class="logo">
+        <h1>🛍️ BigAlhaji Mart</h1>
+      </div>
+      
+      <!-- NAVIGATION BAR -->
+      <nav class="main-nav">
+        <a href="#shop-section" class="nav-link">Shop</a>
+        <a href="#about-section" class="nav-link">About Us</a>
+        <a href="#contact-section" class="nav-link">Contact Us</a>
+      </nav>
+
+      <button class="cart-btn" id="cartToggleBtn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <!-- SHOP SECTION -->
+    <main id="shop-section">
+      <!-- filters -->
+      <div class="filter-section">
+        <div class="filter-label">
+          <i class="fas fa-filter"></i> Filter:
+        </div>
+        <div class="filter-buttons" id="filterButtons">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="electronics">Electronics</button>
+          <button class="filter-btn" data-category="clothing">Clothing</button>
+          <button class="filter-btn" data-category="home">Home</button>
+          <button class="filter-btn" data-category="accessories">Accessories</button>
+        </div>
+      </div>
+
+      <!-- product grid -->
+      <div class="products-grid" id="productsGrid">
+        <div class="loading-state"><i class="fas fa-spinner"></i> Loading products from API...</div>
+      </div>
+    </main>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about-section" class="info-section">
+      <h2>About BigAlhaji Mart</h2>
+      <p>Welcome to BigAlhaji Mart, your number one source for all things electronics, clothing, and home accessories. We're dedicated to giving you the very best of products, with a focus on dependability, customer service, and uniqueness.</p>
+      <p>Founded in 2026, BigAlhaji Mart has come a long way from its beginnings. When we first started out, our passion for providing the best online shopping experience drove us to do intense research, and gave us the impetus to turn hard work and inspiration into a booming online store. We now serve customers all over the world and are thrilled to be a part of the quirky, eco-friendly wing of the e-commerce industry.</p>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact-section" class="info-section">
+      <h2>Contact Us</h2>
+      <p>Have a question or need help with your order? Send us a message!</p>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully! (Demo)');">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>🛍️ BigAlhaji Mart</h3>
+        <p>Your favorite online store for quality products at affordable prices.</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 BigAlhaji Mart. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CART OVERLAY & DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+      <div class="empty-cart-message">Your cart is empty</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast-message" id="toastMessage">Added to cart</div>
+
+  <script src="main.js"></script>
+</body>
+</html>
